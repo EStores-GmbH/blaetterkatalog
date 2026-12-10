@@ -1,0 +1,23 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
+  "overrides": [
+    {
+      // Provisorische Viewer-Seite aus Phase 0 (wird in Phase 1 durch Astro ersetzt).
+      // Biome beachtet biome-ignore-Kommentare nicht an mehrzeiligen HTML-Elementen,
+      // deshalb stehen die Ausnahmen hier, mit Begründung:
+      // - noNoninteractiveTabindex: Der Katalog-Bereich braucht tabindex="0", damit
+      //   die Pfeiltasten ohne vorherigen Klick wirken (T-011).
+      // - useValidAnchor: Der Download-Link bekommt seine Adresse erst zur Laufzeit
+      //   aus katalog.json und bleibt bis dahin versteckt (flipbook.ts).
+      "includes": ["packages/viewer/index.html"],
+      "linter": {
+        "rules": {
+          "a11y": {
+            "noNoninteractiveTabindex": "off",
+            "useValidAnchor": "off"
+          }
+        }
+      }
+    }
+  ]
+}
