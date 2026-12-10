@@ -1,5 +1,14 @@
 # POC-Status & Übergabe — Blätterkatalog Phase 0
 
+> **⚠️ Archiviert am 2026-12-10 — dieses Repo wird nicht mehr weiterentwickelt.**
+> Der Blätterkatalog lebt seit dem 03.10.2026 im Website-Repo **`elaboratum/igefa-website`**,
+> Unterordner `blaetterkatalog/`. Dort liegt die produktive Fassung mit Dienst (Storyblok-Webhook,
+> Ablage nach `media.igefa.de`), Suche, Zoom und Druckbögen — und eine geänderte Architektur:
+> kein Astro, keine Katalog-Story in Storyblok. Dieses Repo zeigt den POC-Stand vom Juli 2026;
+> Backlog, Roadmap und Architektur hier beschreiben den damaligen, inzwischen verlassenen Plan.
+
+---
+
 > **Was ist dieses Dokument?** Der Einstieg für alle, die diesen Proof of Concept
 > weiterbauen. Es beschreibt, **was Phase 0 tatsächlich liefert**, in welchem
 > Zustand es ist, was bewusst provisorisch bleibt, und was der Weg zu einem

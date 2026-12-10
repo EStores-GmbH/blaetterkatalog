@@ -1,5 +1,12 @@
 # Blätterkatalog
 
+> **⚠️ Archiviert am 2026-12-10 — dieses Repo wird nicht mehr weiterentwickelt.**
+> Der Blätterkatalog lebt seit dem 03.10.2026 im Website-Repo **`elaboratum/igefa-website`**,
+> Unterordner `blaetterkatalog/`. Dort liegt die produktive Fassung mit Dienst (Storyblok-Webhook,
+> Ablage nach `media.igefa.de`), Suche, Zoom und Druckbögen — und eine geänderte Architektur:
+> kein Astro, keine Katalog-Story in Storyblok. Dieses Repo zeigt den POC-Stand vom Juli 2026;
+> Backlog, Roadmap und Architektur hier beschreiben den damaligen, inzwischen verlassenen Plan.
+
 Erzeugt aus einem druckfertigen PDF einen interaktiven Blätterkatalog, veröffentlicht ihn
 automatisch in Storyblok und liefert ihn im Astro-Frontend als platzierbaren Block aus.
 Ersetzt das kommerzielle „Flip PDF Plus Pro" durch einen eigenen, CI-konformen Workflow.
