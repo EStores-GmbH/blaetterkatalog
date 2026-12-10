@@ -23,7 +23,7 @@ jobs:
       node: ${{ steps.check.outputs.node }}
       sizelimit: ${{ steps.check.outputs.sizelimit }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - id: check
         run: |
           # Auf das BUILD-SCRIPT prüfen, nicht auf die package.json: die existiert
@@ -43,8 +43,8 @@ jobs:
     needs: detect
     if: needs.detect.outputs.node == 'yes'
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with: { node-version: '22', cache: 'npm' }
       - run: npm ci
       - run: npm run build
@@ -60,8 +60,8 @@ jobs:
     needs: detect
     if: needs.detect.outputs.node == 'yes'
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with: { node-version: '22', cache: 'npm' }
       - run: npm ci
       - run: npm run build
@@ -78,8 +78,8 @@ jobs:
     needs: detect
     if: needs.detect.outputs.node == 'yes' && needs.detect.outputs.sizelimit == 'yes'
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with: { node-version: '22', cache: 'npm' }
       - run: npm ci
       - run: npm run build

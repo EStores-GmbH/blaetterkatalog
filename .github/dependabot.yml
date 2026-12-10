@@ -5,6 +5,10 @@ updates:
     directory: "/"
     schedule: { interval: "weekly" }
     open-pull-requests-limit: 10
+    # Neue Versionen erst nach einigen Tagen vorschlagen: Kompromittierte
+    # Releases fallen meist in den ersten Tagen auf und werden zurückgezogen.
+    cooldown:
+      default-days: 7
     groups:
       minor-and-patch:
         update-types: ["minor", "patch"]
@@ -12,6 +16,8 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule: { interval: "weekly" }
+    cooldown:
+      default-days: 7
   # Bei PHP/Python entsprechend ergänzen:
   # - package-ecosystem: "composer"
   # - package-ecosystem: "pip"
