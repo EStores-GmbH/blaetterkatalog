@@ -22,7 +22,7 @@ Profil-relevant: <!-- marketing / cms / internal / public-pii / – -->
 
 ### Falls öffentliche Web-Seite betroffen
 
-- [ ] `/a11y-check` ok (WCAG 2.1 AA) · CWV im Budget · Meta/Sitemap gepflegt
+- [ ] `/a11y-check` ok (WCAG 2.2 AA) · CWV im Budget · Meta/Sitemap gepflegt
 
 ### Falls sicherheitsrelevant
 

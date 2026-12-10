@@ -22,7 +22,7 @@ Ein Task/PR ist erst „fertig", wenn ALLE zutreffenden Punkte erfüllt sind.
 
 ## Bei öffentlichen Web-Seiten (marketing, cms, public-pii)
 
-- [ ] `/a11y-check` ohne 🔴 (WCAG 2.1 AA)
+- [ ] `/a11y-check` ohne 🔴 (WCAG 2.2 AA)
 - [ ] Core Web Vitals im Budget, Meta/OG/Sitemap gepflegt
 
 ## Bei sicherheitsrelevanten Änderungen

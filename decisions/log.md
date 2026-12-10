@@ -66,3 +66,21 @@ ohne Storyblok/Astro. 129 Tests, 7-fach-Code-Review durchlaufen, alle Funde beho
 Phase 1) plus README je Paket. Bewusst als POC gebaut: dev-server.ts und die
 Platte-als-Datenquelle werden in Phase 1 durch Astro + Storyblok ersetzt, der
 Generator- und Viewer-Logikcode bleibt.
+
+[2026-12-10] [Armin] **Das Download-PDF bleibt ein Storyblok-Asset, das Risiko beim Datenverkehr ist
+festgehalten.** — Die Storyblok-Recherche riet davon ab (Traffic-Engpass). Das bezog sich auf die Tarife
+Starter und Growth (0,1 bzw. 0,4 TB). Growth Plus hat 1 TB im Monat, das reicht für rund 10.000 Downloads
+à 100 MB. Zusätzliche Infrastruktur lohnt sich dafür nicht. Den Verbrauch beobachten wir im
+Space-Dashboard. Ausweg, falls nötig: ein web-optimiertes PDF (Brief, Frage 2) oder ein eigener
+Objektspeicher. Als Risiko in `docs/ARCHITECTURE.md` geführt.
+
+[2026-12-10] [Armin] **Branching vereinfacht: Feature-Branch → PR → `main`.** — `develop` und
+`staging` gab es im Remote nie. Ohne Deployment-Ziel bringen sie nur Pflegeaufwand. Sie entstehen
+mit der Zielplattform in Phase 1; die CI-Workflows hören bereits auf diese Namen.
+
+[2026-12-10] [Armin] **Korrektur zu den Einträgen vom 2026-07-22:** Der StPageFlip-Fork umfasst
+rund 4.000 Zeilen, nicht ~2.000 (gezählt: 4.071 inkl. Patches). Die Abwägung ändert sich dadurch
+nicht. Das Inhaltsverzeichnis kommt von der gedruckten Inhaltsseite, nicht aus den PDF-Lesezeichen.
+
+[2026-12-10] [Armin] **Zieltermin gestrichen.** — Der Termin „Ende September / Mitte Oktober 2026“
+für die erste produktive Fassung ist verstrichen. Ein neuer Termin wird vorerst nicht festgelegt.

@@ -16,11 +16,15 @@ Versioning: [Semantic Versioning](https://semver.org/lang/de/)
 
 ### Added
 
--
+- Phase 0 (POC): Generator (PDF → Seitenbilder, Text, Inhaltsverzeichnis, Suchindex, `katalog.json`),
+  einvendorte Blätter-Engine StPageFlip 2.0.7 mit PATCH 0–2, Viewer mit Tastaturbedienung und
+  HTML-Textfassung (#3)
+- Übergabedokumentation `docs/POC-STATUS.md`, READMEs der Pakete, Recherchen unter `docs/research/` (#4)
 
 ### Changed
 
--
+- Dokumentation bereinigt: Roadmap-Status, Testwerkzeug, Größe des Forks, Quelle des
+  Inhaltsverzeichnisses, Zielnorm WCAG 2.2 AA in DoD/PR-Vorlage, Branching-Regel
 
 ### Fixed
 

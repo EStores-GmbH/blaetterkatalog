@@ -94,6 +94,7 @@ Status: `[ ]` offen · `[~]` in Arbeit (+ Branch nennen) · `[x]` fertig (+ Datu
 - [x] T-003  Beispiel-PDF geliefert und analysiert — HoReCa Table Top Q3/26, 46 Seiten, A4 hoch  (2026-07-22)
       Befunde, die T-005 und T-006 bestimmen:
       · Textextraktion funktioniert — 40 von 46 Seiten, 28.433 Zeichen gesamt
+        (Stand Erstanalyse; der fertige Generator holt Text aus 45 von 46 Seiten)
       · `pdftotext` OHNE `-layout` verwenden: fügt getrennte Wörter wieder zusammen.
         Mit `-layout` bleiben 21 Wörter am Zeilenende zerrissen.
       · Inhaltsverzeichnis steht maschinenlesbar auf Seite 3 (Kapitel + Seitenzahl) —

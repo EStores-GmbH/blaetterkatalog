@@ -1,8 +1,8 @@
 # Roadmap: Blätterkatalog
 
-> Letzte Aktualisierung: 2026-07-22
+> Letzte Aktualisierung: 2026-12-10
 > Aufgaben im Detail: `docs/BACKLOG.md` (einzige Task-Quelle). Diese Datei zeigt die grobe Linie.
-> **Zieltermin erste produktive Fassung: Ende September / Mitte Oktober 2026** (2–3 Monate).
+> **Zieltermin:** keiner festgelegt (ursprünglicher Termin Ende September / Mitte Oktober 2026 am 2026-12-10 gestrichen).
 
 ## Was diese Roadmap steuert
 
@@ -40,21 +40,21 @@ nichts, was eine Oberfläche auslösen könnte.
 | Punkt | Status | Aufwand | Verantwortlich | Notizen |
 | --- | --- | --- | --- | --- |
 | B2B-Status rechtlich klären (BFSG?) | ⚪ | S | Armin/Recht | Blockiert nichts, entscheidet aber den Pflichtumfang. Bis dahin gilt: BFSG greift |
-| Poppler installieren | ⚪ | S | Armin | Blockiert Phase 0 vollständig |
-| Beispiel-PDF bereitstellen | ⚪ | S | Armin | Klärt zugleich Format und Seitenzahl |
+| Poppler installieren | 🟢 | S | Armin | Erledigt (T-002) |
+| Beispiel-PDF bereitstellen | 🟢 | S | Armin | Erledigt (T-003): 46 Seiten, A4 hoch. Druckfassung fehlt noch (T-032) |
 
-## Milestone 1: Phase 0 — Prototyp (Ziel: offen)
+## Milestone 1: Phase 0 — Prototyp (abgeschlossen 2026-07-23, PR #3)
 
 Beweist Optik, Bedienung und Datenstruktur an einem echten PDF. Ohne Storyblok.
 
 | Feature | Status | Aufwand | Notizen |
 | --- | --- | --- | --- |
-| Generator: PDF → Einzelseiten-Bilder | ⚪ | M | Poppler, längste Kante ≤ 4.000 px |
-| Generator: Seitentext + Suchindex | ⚪ | M | **Risiko:** Druckdaten mit Text als Kurven — dann OCR nötig |
-| `katalog.json` als Scharnier zu Phase 1 | ⚪ | S | Struktur bestimmt später die Storyblok-Story |
-| StPageFlip forken + drei Pflicht-Patches | ⚪ | M | Schleife stoppbar, Bildfehler, Tastatur/ARIA |
-| Standalone-Viewer im HTML-Modus | ⚪ | M | Doppelseite Desktop, Einzelseite mobil |
-| Messpunkt auf echter Hardware | ⚪ | S | Entscheidet, ob der Fork bestehen bleibt |
+| Generator: PDF → Einzelseiten-Bilder | 🟢 | M | Poppler, längste Kante ≤ 4.000 px |
+| Generator: Seitentext + Suchindex | 🟢 | M | Risiko entschärft: Text auf 45 von 46 Seiten extrahiert, kein OCR nötig |
+| `katalog.json` als Scharnier zu Phase 1 | 🟢 | S | Struktur bestimmt später die Storyblok-Story |
+| StPageFlip forken + drei Pflicht-Patches | 🟢 | M | Schleife stoppbar und Bildfehler im Fork; Tastatur/ARIA im Viewer |
+| Standalone-Viewer im HTML-Modus | 🟢 | M | Doppelseite Desktop, Einzelseite mobil |
+| Messpunkt auf echter Hardware | ⚪ | S | Offen (T-014). Entscheidet, ob der Fork bestehen bleibt |
 
 **Ergebnis:** Lokal lauffähiger, tastaturbedienbarer Blätterkatalog aus einem Beispiel-PDF.
 
