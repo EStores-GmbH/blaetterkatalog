@@ -27,7 +27,7 @@ Zwei npm-Pakete plus ein einvendorter Fork:
 |---|---|---|
 | `packages/generator` | PDF → Seitenbilder, Text, Inhaltsverzeichnis, Suchindex, `katalog.json` | **tragfähig** — Datenstruktur ist der Vertrag zu Phase 1 |
 | `packages/viewer` | Liest `katalog.json`, zeigt Blätterkatalog + Textfassung | **tragfähig als Logik**, Dev-Server ist Wegwerf (siehe §4) |
-| `packages/flip-engine` | StPageFlip 2.0.7 (MIT), einvendort, 4 eigene Patches | **dauerhaft** — wir pflegen ihn selbst, siehe `HERKUNFT.md` |
+| `packages/flip-engine` | StPageFlip 2.0.7 (MIT), einvendort, 3 eigene Patches (PATCH 0–2; PATCH 3 — Tastatur/ARIA — liegt bewusst im Viewer) | **dauerhaft** — wir pflegen ihn selbst, siehe `HERKUNFT.md` |
 
 ### Was nachweislich funktioniert (im Browser durchgeklickt)
 
@@ -173,8 +173,6 @@ Diese sind subtil und im Code kommentiert, aber leicht zu übersehen:
 - **Testschuld aus Phase 0** (bewusst aufgeschoben, jetzt im Backlog): CLI-Integrationstest
   (T-037), `flipbook.ts`-DOM-Test (T-038) — beide vom Code-Review als P1-Coverage benannt.
 - **Holzbild-Lizenz** (`assets/LIESMICH.md`) ist nicht eingetragen (T-040).
-- **`develop`/`staging`-Branches** existieren im Remote nicht, obwohl `AGENTS.md`
-  sie als Weg beschreibt. Anlegen oder Regel anpassen.
 - **CI-Plumbing** (T-039): GitHub Code Security aktiviert (kostet bei privaten Repos);
   gitleaks läuft ohne Lizenz über das Release-Binary; CodeQL braucht `actions: read`.
   Bisher nur in Commit-Messages, nicht in den Docs.

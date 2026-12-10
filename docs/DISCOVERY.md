@@ -59,8 +59,8 @@ Online-Katalog machen.
 
 - **Budget:** nicht beziffert. Laufende Kosten bleiben gering: Storyblok besteht bereits
   (Growth Plus), Poppler ist kostenlos, es kommt keine Datenbank hinzu.
-- **Timeline:** erste produktive Fassung in **2–3 Monaten** (ab 2026-07-22, also bis etwa
-  Ende September / Mitte Oktober 2026).
+- **Timeline:** kein Zieltermin. Der ursprüngliche Termin (2–3 Monate ab 2026-07-22) wurde am
+  2026-12-10 gestrichen.
 - **Team:** Armin entwickelt und betreibt. Redaktion und Marketing nutzen das Ergebnis,
   entwickeln aber nicht mit. → Bedienanleitung ist Liefergegenstand, keine Kür.
 - **Technisch:**

@@ -88,7 +88,7 @@ Produkt-Hotspots/Shop-Links (Roadmap); Download = Original- vs. web-optimiertes 
 **Datenfluss:**
 
 1. Generator rendert PDF-Seiten zu Bildern (**Einzelseiten**, nie Doppelseiten — siehe Abschnitt 4),
-   extrahiert **strukturierten Seitentext** und das Inhaltsverzeichnis (aus PDF-Lesezeichen).
+   extrahiert **strukturierten Seitentext** und das Inhaltsverzeichnis (von der gedruckten Inhaltsseite — *korrigiert 2026-12-10, siehe Tabelle unten*).
 2. Generator lädt via **Storyblok Management API** Seitenbilder + Download-PDF als Assets hoch und legt eine
    **„Katalog"-Story** an (Titel, Seitenliste, TOC, Seitentext, Download-Link, Akzentfarbe).
    Der **Suchindex bleibt außen vor** und wird als statische Datei ausgeliefert.
@@ -105,8 +105,8 @@ Produkt-Hotspots/Shop-Links (Roadmap); Download = Original- vs. web-optimiertes 
 |---|---|---|
 | PDF → Bilder | **Poppler `pdftoppm`** | Ein Werkzeug deckt alle Phasen ab (Rendern, Text, Metadaten). GPL-2. MuPDF wäre AGPL — bei der späteren Upload-Seite (Phase 2, serverseitig) unnötiges Risiko. |
 | Text/Suche | **`pdftotext`** (Poppler) zum Extrahieren; **Fuse.js** clientseitig | Zwei Artefakte: Suchindex `[{page, text}]` **und** strukturierter Seitentext fürs HTML |
-| TOC | PDF-Outline/Bookmarks (`pdftotext`/`pdfinfo`) | Fallback: manuelle Config je Katalog |
-| Blätter-Viewer | **StPageFlip-Fork im Repo**, HTML-Modus | ~2.000 Zeilen TypeScript, MIT, null Abhängigkeiten. Upstream seit 04/2021 verwaist. |
+| TOC | Gedruckte Inhaltsseite, per `pdftotext` gelesen | *Korrigiert 2026-12-10:* Ursprünglich waren PDF-Lesezeichen vorgesehen. Umgesetzt wurde das Lesen der gedruckten Inhaltsseite inkl. Seitenversatz (T-006); die manuelle Config je Katalog entfällt. |
+| Blätter-Viewer | **StPageFlip-Fork im Repo**, HTML-Modus | Rund 4.000 Zeilen TypeScript, MIT, null Abhängigkeiten. Upstream seit 04/2021 verwaist. |
 | CMS-Publish | **Storyblok Management API** (`storyblok-js-client`) | Assets-Upload (signed request) + Story create/update. **Kein Bulk-Upload** — Ratenbremse nötig. |
 | Bildoptimierung | **Storyblok Image Service** (`/m/`) | **Harte Grenze 4.000 × 4.000 px.** Deshalb Einzelseiten statt Doppelseiten rendern. |
 | Frontend | **Astro** + `@storyblok/astro`, **SSG** | Viewer als `client:visible`-Island; erste Doppelseite serverseitig als `<img>` (LCP + Crawlbarkeit) |
@@ -317,7 +317,7 @@ Nutrient), kann **nicht blättern**. Was **blättern** kann, ist tot (turn.js: 3
 (Copyleft-Risiko) oder kostet 25.000–40.000 $ im Jahr. Keiner der 178 Forks hat mehr als einen Stern.
 Gleichzeitig wird StPageFlip 82.500-mal pro Woche heruntergeladen — De-facto-Standard ohne Nachfolger.
 
-Der Fork ist vertretbar: ~2.000 Zeilen TypeScript, MIT-Lizenz, **null Fremdabhängigkeiten**, 10 KB komprimiert.
+Der Fork ist vertretbar: rund 4.000 Zeilen TypeScript (*korrigiert 2026-12-10, vorher „~2.000“*), MIT-Lizenz, **null Fremdabhängigkeiten**, 10 KB komprimiert.
 **Preis: Ab dem Fork sind wir der Wartende.**
 
 ### Die drei Pflicht-Patches am Fork

@@ -60,7 +60,7 @@ decisions/             → Entscheidungs-Log + ADRs
 
 ## Entwicklung
 
-- Branching: `feature/[ticket-id]-[name]` → PR → `develop` → `staging` → `main`
+- Branching: `feature/[ticket-id]-[name]` → PR → `main` (`develop`/`staging` folgen mit dem Deployment)
 - Neues Feature in Claude Code: `/create-feature`
 - Vor dem Commit: `/local-review`
 - Projektstand und nächster Schritt: `/session-start`

@@ -1,6 +1,6 @@
 # Architektur: Blätterkatalog
 
-> Stand: 2026-07-22. Begründungen im Detail: `decisions/log.md`.
+> Stand: 2026-12-10. Begründungen im Detail: `decisions/log.md`.
 > Vollständiger Kontext: `docs/Blaetterkatalog_Projektbrief.md`.
 
 ---
@@ -11,14 +11,14 @@
 |---------|---------|---------------------|-----------|
 | Frontend | Astro, statisch gebaut (SSG) | Astro SSR, Laufzeit-Fetch im Browser | Kein CMS-Token im Browser; keine Laufzeit-Ratenlimits. Rebuild per Webhook hält das Ziel „kein manueller Schritt". |
 | Sprache | TypeScript strict | JavaScript | Generator verarbeitet fremde PDFs — Typfehler sollen beim Bauen auffallen, nicht beim Kunden. |
-| Blätter-Engine | StPageFlip, einvendorter Fork, HTML-Modus | turn.js, react-pageflip, DearFlip, 3D FlipBook, PDF.js-Eigenbau, EmbedPDF, Nutrient, CSS-3D | Neun Alternativen geprüft: Was gepflegt wird, kann nicht blättern; was blättern kann, ist tot, GPL-belastet oder kostet 25–40 k$/Jahr. MIT, null Abhängigkeiten, ~2.000 Zeilen. |
+| Blätter-Engine | StPageFlip, einvendorter Fork, HTML-Modus | turn.js, react-pageflip, DearFlip, 3D FlipBook, PDF.js-Eigenbau, EmbedPDF, Nutrient, CSS-3D | Neun Alternativen geprüft: Was gepflegt wird, kann nicht blättern; was blättern kann, ist tot, GPL-belastet oder kostet 25–40 k$/Jahr. MIT, null Abhängigkeiten, rund 4.000 Zeilen. |
 | PDF → Bilder | Poppler `pdftoppm` | MuPDF `mutool draw` | Ein Werkzeug deckt Rendern, Textextraktion und Metadaten ab. GPL-2 statt AGPL — relevant für die serverseitige Upload-Seite in Phase 2. |
 | CMS | Storyblok | — (gesetzt) | Bestandssystem. Tarif Growth Plus. |
 | Bildspeicher | Storyblok-Assets + Image Service | Eigener Objektspeicher (R2/S3) | Growth Plus bietet 10.000 Assets inkl. (≈ 66 Kataloge). Eigener Speicher wäre unnötige Infrastruktur. **Bei Tarifwechsel nach unten neu bewerten.** |
 | Suche | Fuse.js im Web Worker | Serverseitige Suche, Storyblok-Suche | Kataloge sind statisch; ein vorberechneter Index reicht. Worker hält die Eingabe flüssig (INP). |
 | Datenbank | keine | — | Es gibt keinen veränderlichen Zustand. Inhalte liegen im CMS. |
 | Auth | keine (bis Phase 2) | — | Erst die interne Upload-Seite braucht Anmeldung. |
-| Testing | noch offen | Vitest, Node test runner, Playwright (E2E) | Wird mit dem ersten Test in Phase 0 entschieden. |
+| Testing | Node-Testrunner (`node:test`) | Vitest, Playwright (E2E) | In Phase 0 entschieden: kommt mit Node 22, keine zusätzliche Abhängigkeit. E2E-Werkzeug offen bis zum Astro-Frontend. |
 | CSS / Styling | noch offen | — | Wird mit dem CI-Theme in Phase 1 entschieden (T-026). |
 | Deployment | noch offen | — | SSG-Build + Rebuild-Webhook; Zielplattform in Phase 1. |
 
@@ -103,7 +103,7 @@ fest verdrahtet — auch nicht die Annahme „A4".
 
 | Service | Zweck | Kosten/Monat | Fallback |
 |---------|-------|-------------|---------|
-| Storyblok (Growth Plus) | Inhalte, Bilder, Bildskalierung | Bestandsvertrag; +5 $ je weitere 10.000 Assets | Eigener Objektspeicher (R2/S3), in der Icebox vorbereitet |
+| Storyblok (Growth Plus) | Inhalte, Bilder, Bildskalierung, PDF-Download | Bestandsvertrag; +5 $ je weitere 10.000 Assets | Eigener Objektspeicher (R2/S3), in der Icebox vorbereitet |
 | Poppler (lokal/CI) | PDF → Bilder und Text | kostenlos, GPL-2 | MuPDF (AGPL — nur wenn nötig) |
 | Hosting/CDN | Auslieferung der gebauten Seiten | noch offen | — |
 
@@ -126,4 +126,5 @@ fest verdrahtet — auch nicht die Annahme „A4".
 | BFSG-Geltung ungeklärt (B2B nur laut AGB) | mittel | hoch | Bis zur Klärung wird BFSG als geltend angenommen (T-001) |
 | Print-PDF als barrierefreies Dokument untauglich | hoch | mittel | HTML-Textfassung als offizielle barrierefreie Fassung deklarieren (T-024) |
 | Textextraktion scheitert an Druckdaten (Text als Kurven) | mittel | hoch | Früh am echten PDF prüfen (T-006). Fällt der Text weg, bricht das Leitprinzip — dann OCR nötig |
+| Datenverkehr durch PDF-Downloads sprengt das Storyblok-Kontingent (1 TB/Monat, zählt Assets **und** API) | gering bis mittel | mittel | PDF bleibt bewusst Storyblok-Asset. 1 TB reicht für rund 10.000 Downloads à 100 MB im Monat. Verbrauch im Space-Dashboard beobachten; Ausweg: web-optimiertes PDF (Brief, Frage 2) oder Objektspeicher |
 | Storyblok-Tarifwechsel nach unten | gering | hoch | Asset-Ablage ist hinter dem Generator gekapselt; Wechsel auf Objektspeicher betrifft eine Datei |

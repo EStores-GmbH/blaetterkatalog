@@ -35,7 +35,9 @@
 
 ## Branching
 
-- `main` → Production (protected) · `staging` → Staging · `develop` → Entwicklung
+- Aktuell: Feature-Branch → PR → `main` (protected). Es gibt noch kein Deployment.
+- `develop` und `staging` entstehen erst mit der Zielplattform (Phase 1); die CI-Workflows
+  sind dafür schon vorbereitet.
 - Alle Änderungen auf Feature-Branch: `feature/[ticket-id]-[name]`
 - Hotfixes: `hotfix/[ticket-id]-[name]`
 
