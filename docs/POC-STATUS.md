@@ -27,7 +27,7 @@ Zwei npm-Pakete plus ein einvendorter Fork:
 |---|---|---|
 | `packages/generator` | PDF → Seitenbilder, Text, Inhaltsverzeichnis, Suchindex, `katalog.json` | **tragfähig** — Datenstruktur ist der Vertrag zu Phase 1 |
 | `packages/viewer` | Liest `katalog.json`, zeigt Blätterkatalog + Textfassung | **tragfähig als Logik**, Dev-Server ist Wegwerf (siehe §4) |
-| `packages/flip-engine` | StPageFlip 2.0.7 (MIT), einvendort, 3 eigene Patches (PATCH 0–2) | **dauerhaft** — wir pflegen ihn selbst, siehe `HERKUNFT.md` |
+| `packages/flip-engine` | StPageFlip 2.0.7 (MIT), einvendort, 3 eigene Patches (PATCH 0–2; PATCH 3 — Tastatur/ARIA — liegt bewusst im Viewer) | **dauerhaft** — wir pflegen ihn selbst, siehe `HERKUNFT.md` |
 
 ### Was nachweislich funktioniert (im Browser durchgeklickt)
 
