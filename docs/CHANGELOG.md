@@ -28,7 +28,13 @@ Versioning: [Semantic Versioning](https://semver.org/lang/de/)
 
 ### Fixed
 
--
+- Download-Link im Viewer zeigt nicht mehr ins Leere (`href="#"`): versteckt, bis die Adresse
+  aus `katalog.json` gesetzt ist (#12)
+
+### Security
+
+- Alle GitHub Actions auf Commit-SHA festgelegt, Dependabot mit 7 Tagen Wartezeit (#12)
+- Claude-Review läuft mit dem Workflow-Token statt der Claude-GitHub-App (#12)
 
 ### Removed
 
