@@ -84,3 +84,9 @@ nicht. Das Inhaltsverzeichnis kommt von der gedruckten Inhaltsseite, nicht aus d
 
 [2026-12-10] [Armin] **Zieltermin gestrichen.** — Der Termin „Ende September / Mitte Oktober 2026“
 für die erste produktive Fassung ist verstrichen. Ein neuer Termin wird vorerst nicht festgelegt.
+
+[2026-12-10] [Armin] **Repo archiviert, Weiterentwicklung nur noch in `elaboratum/igefa-website`
+(Unterordner `blaetterkatalog/`).** — Der Generator ist am 03.10.2026 dorthin umgezogen und wurde dort
+produktiv weiterentwickelt, mit geänderter Architektur (geschlossener Ordner auf `media.igefa.de`, kein
+Astro, nach Storyblok nur das Kachelbild). Zwei parallele Fassungen würden auseinanderlaufen. Die offenen
+Tasks hier (u. a. T-017/T-018 Storyblok-Story, T-019 ff. Astro) sind damit hinfällig.
