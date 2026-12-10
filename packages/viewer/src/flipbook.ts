@@ -247,6 +247,7 @@ async function start(): Promise<void> {
   document.title = `${katalog.titel} — Blätterkatalog`;
   el.titel.textContent = katalog.titel;
   el.download.href = `/katalog/${katalog.download_pdf}`;
+  el.download.hidden = false;
   document.documentElement.style.setProperty('--akzent', sichereAkzentfarbe(katalog.akzentfarbe));
   // Nicht abgewartet: Der Katalog soll nicht auf das Hintergrundbild warten.
   void setzeHintergrund(el.buehne, katalog.hintergrund);

@@ -29,7 +29,7 @@
       <!-- Die Engine schreibt hier hinein. <section> mit Beschriftung ergibt
            einen Bereich, den Screenreader anspringen können. Das tabindex ist
            Absicht: Der Katalog muss selbst den Fokus bekommen können, damit die
-           Pfeiltasten wirken, ohne vorher einen Knopf anzuklicken. -->
+           Pfeiltasten wirken, ohne vorher einen Knopf anzuklicken (T-011). -->
       <section
         id="katalog"
         class="katalog"
@@ -60,7 +60,9 @@
           aria-controls="toc"
           hidden>Inhalt</button>
         <a href="/text/">Textfassung</a>
-        <a id="download" href="#" download>PDF herunterladen</a>
+        <!-- Ohne href und versteckt, bis flipbook.ts die Adresse aus
+             katalog.json gesetzt hat — sonst zeigte der Link ins Leere. -->
+        <a id="download" download hidden>PDF herunterladen</a>
       </p>
     </div>
 

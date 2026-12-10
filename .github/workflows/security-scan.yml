@@ -12,7 +12,7 @@ jobs:
     name: Secret Scan (gitleaks)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0   # gitleaks braucht die Historie
       # Das Programm gitleaks direkt statt gitleaks/gitleaks-action@v2:
@@ -32,7 +32,7 @@ jobs:
     name: Dependency Audit
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: npm audit
         run: |
           if [ -f package.json ]; then
@@ -53,7 +53,7 @@ jobs:
       # bricht es mit "Resource not accessible by integration" ab.
       actions: read
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # CodeQL schlägt fehl, wenn es keinen Code der Zielsprache gibt —
       # daher erst prüfen, ob JS/TS-Quellcode existiert (Stack initialisiert):
       - id: check
@@ -65,12 +65,12 @@ jobs:
             echo "code=no" >> "$GITHUB_OUTPUT"
             echo "Kein JS/TS-Code gefunden — CodeQL übersprungen (Stack noch nicht initialisiert)."
           fi
-      - uses: github/codeql-action/init@v4
+      - uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
         if: steps.check.outputs.code == 'yes'
         with:
           languages: javascript-typescript
           # Für andere Sprachen anpassen: python, java-kotlin, ruby, go
-      - uses: github/codeql-action/autobuild@v4
+      - uses: github/codeql-action/autobuild@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
         if: steps.check.outputs.code == 'yes'
-      - uses: github/codeql-action/analyze@v4
+      - uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
         if: steps.check.outputs.code == 'yes'
