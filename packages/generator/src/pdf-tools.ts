@@ -98,9 +98,9 @@ export async function leseInfo(pdfPfad: string): Promise<PdfInfo> {
  * PDFs abzuweisen.
  */
 export function werteAusPdfInfo(stdout: string): PdfInfo {
-  // `name` kommt nur aus den festen Feldnamen unten, nie aus dem PDF —
-  // keine ReDoS-Gefahr durch fremde Eingaben.
-  const feld = (name: string): string | undefined =>
+  // `name` ist per Typ auf feste Feldnamen beschränkt, kommt also nie aus dem
+  // PDF — keine ReDoS-Gefahr durch fremde Eingaben.
+  const feld = (name: 'Pages' | 'Page size' | 'Title' | 'Tagged' | 'Encrypted'): string | undefined =>
     // nosemgrep: javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp
     stdout.match(new RegExp(`^${name}:[ \\t]*(.+)$`, 'm'))?.[1]?.trim();
 

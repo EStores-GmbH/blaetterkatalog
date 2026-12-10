@@ -38,6 +38,8 @@ Status: `[ ]` offen · `[~]` in Arbeit (+ Branch nennen) · `[x]` fertig (+ Datu
 - [ ] T-017  `storyblok.ts`: Assets-Upload + Story, Ratenbremse ≤ 5 req/s, 429-Retry
 - [ ] T-018  Content-Type „katalog" in Storyblok definieren (ohne Suchindex-Feld)
 - [ ] T-019  Astro-Block `Flipbook.astro` + Island; erste Doppelseite serverseitig gerendert (LCP)
+      Dabei die Biome-Ausnahme für `packages/viewer/index.html` aus `biome.jsonc` entfernen
+      (gilt nur für das Phase-0-Provisorium).
 - [ ] T-020  HTML-Textrouten `/kataloge/[slug]/seite-[nr]/` und `/text/` (a11y-Alternativfassung + SEO)
 - [ ] T-021  Link „Katalog als Textversion öffnen" als erster fokussierbarer Inhalt im Viewer
 - [ ] T-022  Sitemap-Einträge + `rel="canonical"`-HTTP-Header auf der PDF-Auslieferung
