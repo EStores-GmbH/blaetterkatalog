@@ -49,6 +49,10 @@ jobs:
       - uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Eingebauter Workflow-Token statt Claude-GitHub-App: Die App ist für
+          # dieses Repo nicht installiert. Schreibrechte für PR-Kommentare kommen
+          # aus `permissions: pull-requests: write` oben.
+          github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
             REPO: ${{ github.repository }}
             PR NUMMER: ${{ github.event.pull_request.number }}
